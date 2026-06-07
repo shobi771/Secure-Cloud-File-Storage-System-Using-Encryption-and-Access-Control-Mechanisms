@@ -1,0 +1,61 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-2 sidebar">
+      <h4 class="mt-3">CloudVault</h4>
+
+      <hr />
+
+      <a href="/dashboard"> Dashboard </a>
+
+      <a href="/storage"> My Files </a>
+
+      <a href="/storage/upload"> Upload </a>
+
+      <a href="/auth/logout"> Logout </a>
+
+      <a href="/auth/logout"> Logout </a>
+    </div>
+
+    <div class="col-md-10">
+      <h2 class="mt-4">Welcome {{ current_user.username }}</h2>
+
+      <div class="row mt-4">
+        <div class="col-md-3">
+          <div class="card stat-card">
+            <h5>Total Files</h5>
+
+            <h1>{{ stats.files }}</h1>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card stat-card">
+            <h5>Storage Used</h5>
+
+            <h1>{{ stats.storage }}</h1>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card stat-card">
+            <h5>Users</h5>
+
+            <h1>{{ stats.users }}</h1>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card stat-card">
+            <h5>Alerts</h5>
+
+            <h1>{{ stats.alerts }}</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between">
+
+<h2>My Files</h2>
+
+<a href="/storage/upload"
+class="btn btn-success">
+
+Upload
+
+</a>
+
+</div>
+
+<table
+class="table table-striped mt-4">
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+<th>Size</th>
+<th>Encrypted</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for file in files %}
+
+<tr>
+
+<td>{{file.filename}}</td>
+
+<td>
+{{file.size}}
+Bytes
+</td>
+
+<td>
+
+{% if file.encrypted %}
+
+<span class="badge bg-success">
+
+AES-256
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a
+class="btn btn-primary btn-sm"
+href="/storage/download/{{file.id}}">
+
+Download
+
+</a>
+
+<a
+class="btn btn-danger btn-sm"
+href="/storage/delete/{{file.id}}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}
